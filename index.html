@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Find your next getaway with StayEase. Explore handpicked stays, compare nightly rates, and try a simple reservation demo.">
+  <title>StayEase — Find your place to stay</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="StayEase home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none"><path d="M6 17.5 18 7l12 10.5V30H6V17.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 30V20h8v10M11 17h.01M25 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>stay<span class="brand-light">ease</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#stays">Find a stay</a>
+        <a href="#about">Our story</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-book" href="#search">Plan your trip <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span></span> GOOD STAYS. GREAT STORIES.</div>
+          <h1>Find your place<br>in the <em>world.</em></h1>
+          <p>Thoughtful stays for the trips you'll remember. Pick a place, choose your dates, and let the good part begin.</p>
+          <a class="hero-link" href="#stays">Explore handpicked stays <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-caption"><span class="caption-line"></span><span>THE SLOW HOUSE · KYOTO, JAPAN</span></div>
+      </div>
+      <div class="search-wrap container" id="search">
+        <form class="search-panel" id="search-form">
+          <label class="search-field destination-field" for="destination">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <span class="field-content"><span class="field-label">DESTINATION</span>
+              <input id="destination" name="destination" type="search" placeholder="Where do you want to go?" list="destination-options" autocomplete="off">
+              <datalist id="destination-options">
+                <option value="Lisbon"></option><option value="Kyoto"></option><option value="Bali"></option>
+                <option value="Santorini"></option><option value="Vancouver"></option><option value="Copenhagen"></option>
+              </datalist>
+            </span>
+          </label>
+          <label class="search-field" for="check-in">
+            <span class="field-icon calendar-icon" aria-hidden="true">▦</span>
+            <span class="field-content"><span class="field-label">CHECK IN</span><input id="check-in" name="checkIn" type="date" required></span>
+          </label>
+          <label class="search-field" for="check-out">
+            <span class="field-icon calendar-icon" aria-hidden="true">▦</span>
+            <span class="field-content"><span class="field-label">CHECK OUT</span><input id="check-out" name="checkOut" type="date" required></span>
+          </label>
+          <label class="search-field guests-field" for="search-guests">
+            <span class="field-icon guest-icon" aria-hidden="true">♙</span>
+            <span class="field-content"><span class="field-label">GUESTS</span>
+              <select id="search-guests" name="guests">
+                <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option><option value="4">4 guests</option>
+                <option value="5">5 guests</option><option value="6">6 guests</option>
+              </select>
+            </span>
+          </label>
+          <button class="search-button" type="submit"><span>Search stays</span><span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="StayEase highlights">
+      <div class="container trust-inner">
+        <span><b>✳</b> Curated places, not endless lists</span>
+        <span><b>✳</b> Clear nightly prices</span>
+        <span><b>✳</b> A more personal kind of travel</span>
+      </div>
+    </section>
+
+    <section class="stays-section section-pad" id="stays">
+      <div class="container">
+        <div class="section-topline"><span class="eyebrow">A FEW PLACES WE LOVE</span><a class="subtle-link" href="#search">Change your search ↑</a></div>
+        <div class="section-heading">
+          <div><h2>Stays worth <em>the trip.</em></h2><p class="section-description" id="results-summary">A considered collection of little escapes and special places.</p></div>
+          <label class="sort-control" for="sort-hotels"><span>Sort by</span>
+            <select id="sort-hotels" aria-label="Sort stays"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Guest rating</option></select>
+          </label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter stays by type">
+          <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">All stays</button>
+          <button class="filter-chip" type="button" data-filter="coastal" aria-pressed="false">Coastal</button>
+          <button class="filter-chip" type="button" data-filter="city" aria-pressed="false">City hideaways</button>
+          <button class="filter-chip" type="button" data-filter="retreat" aria-pressed="false">Slow retreats</button>
+        </div>
+        <div class="hotel-grid" id="hotel-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌖</span><h3>No stays found just yet</h3>
+          <p>Try a different destination or clear your filters to explore all our stays.</p>
+          <button class="button button-outline" id="clear-search" type="button">Show all stays</button>
+        </div>
+        <p class="listing-note">Sample properties and nightly rates for this website demo. Prices are shown in USD.</p>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="container about-layout">
+        <div class="about-photo-wrap">
+          <img class="about-photo" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Sunlit, thoughtfully designed hotel lounge" loading="lazy">
+          <div class="photo-note"><span class="note-mark">S</span><span>Stay a little<br><strong>closer to the feeling.</strong></span></div>
+          <span class="photo-count">01 / THE STAYEASE WAY</span>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">A NOTE FROM US</div>
+          <h2>Travel is better<br>when it feels <em>like you.</em></h2>
+          <p class="about-lead">We believe where you stay is part of the story—not just where you leave your suitcase.</p>
+          <p>StayEase brings together welcoming places with a point of view: locally loved hideaways, thoughtful design, and the kind of details that make a new place feel familiar.</p>
+          <p>This sample website is a front-end reservation experience. Listings and bookings are demonstrations; no real hotel inventory or reservations are connected.</p>
+          <a class="underlined-link" href="#stays">Find your next favorite place <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <div class="eyebrow">WE'RE HERE TO HELP</div>
+          <h2>A little question?<br><em>Just ask.</em></h2>
+          <p>Planning a getaway or curious about a stay? Send a note using the demo form. It's ready to try, though messages aren't sent to a server.</p>
+          <div class="contact-detail"><span class="contact-symbol" aria-hidden="true">✉</span><span><small>WRITE US A NOTE</small><strong>Use the contact form</strong></span></div>
+          <div class="contact-detail"><span class="contact-symbol" aria-hidden="true">◷</span><span><small>WHEN WE'RE AROUND</small><strong>Monday – Friday · 9am–5pm</strong></span></div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <label for="contact-name">Your name<input id="contact-name" name="name" type="text" placeholder="How should we address you?" required></label>
+            <label for="contact-email">Email address<input id="contact-email" name="email" type="email" placeholder="you@example.com" required></label>
+          </div>
+          <label for="contact-topic">What can we help with?
+            <select id="contact-topic" name="topic"><option>Planning a stay</option><option>A question about a property</option><option>Something else</option></select>
+          </label>
+          <label for="contact-message">Your message<textarea id="contact-message" name="message" rows="4" placeholder="Tell us a little more…" required></textarea></label>
+          <button class="button button-dark" type="submit">Send a message <span aria-hidden="true">→</span></button>
+          <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          <p class="form-disclaimer">Demo only: your message is not transmitted or stored.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M6 17.5 18 7l12 10.5V30H6V17.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 30V20h8v10M11 17h.01M25 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>stay<span class="brand-light">ease</span></span></a>
+      <p>Make room for somewhere new.</p>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 StayEase. Sample listings for demonstration purposes.</span><span>Made for curious travelers <span class="footer-spark">✳</span></span></div>
+  </footer>
+
+  <dialog class="stay-dialog" id="hotel-dialog" aria-labelledby="detail-name">
+    <button class="dialog-close" type="button" data-close-dialog="hotel-dialog" aria-label="Close hotel details">×</button>
+    <div class="detail-layout">
+      <img class="detail-image" id="detail-image" src="" alt="">
+      <div class="detail-copy">
+        <div class="detail-kicker" id="detail-location"></div>
+        <h2 id="detail-name"></h2>
+        <div class="detail-rating"><span>★</span> <span id="detail-rating"></span> <span id="detail-reviews"></span></div>
+        <p class="detail-description" id="detail-description"></p>
+        <div class="amenity-list" id="detail-amenities"></div>
+        <div class="detail-footer"><p><strong id="detail-price"></strong><span> / night</span></p><button class="button button-dark" id="detail-book" type="button">Choose this stay <span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <button class="dialog-close" type="button" data-close-dialog="booking-dialog" aria-label="Close booking form">×</button>
+    <div class="booking-layout" id="booking-layout">
+      <div class="booking-heading">
+        <div class="eyebrow">A GOOD CHOICE</div>
+        <h2 id="booking-title">Make it <em>yours.</em></h2>
+        <p id="booking-hotel-name"></p>
+      </div>
+      <form class="booking-form" id="booking-form">
+        <div class="form-row">
+          <label for="booking-check-in">Check in<input id="booking-check-in" name="checkIn" type="date" required></label>
+          <label for="booking-check-out">Check out<input id="booking-check-out" name="checkOut" type="date" required></label>
+        </div>
+        <label for="booking-guests">Guests
+          <select id="booking-guests" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select>
+        </label>
+        <div class="form-row">
+          <label for="guest-name">Full name<input id="guest-name" name="guestName" type="text" autocomplete="name" placeholder="Your name" required></label>
+          <label for="guest-email">Email<input id="guest-email" name="guestEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        </div>
+        <div class="price-summary" aria-live="polite">
+          <div><span><span id="night-count">1</span> night × <span id="nightly-rate">$0</span></span><strong id="price-subtotal">$0</strong></div>
+          <div><span>Service fee (8%)</span><strong id="price-service">$0</strong></div>
+          <div><span>Taxes (10%)</span><strong id="price-tax">$0</strong></div>
+          <div class="price-total"><span>Total</span><strong id="price-total">$0</strong></div>
+        </div>
+        <p class="booking-demo-note">Sample booking only. No payment is collected and no room is reserved.</p>
+        <button class="button button-dark booking-submit" type="submit">Continue with demo booking <span aria-hidden="true">→</span></button>
+        <p class="booking-error" id="booking-error" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="booking-confirmation" id="booking-confirmation" hidden>
+      <div class="confirmation-icon" aria-hidden="true">✓</div>
+      <div class="eyebrow">YOUR TRIP IS TAKING SHAPE</div>
+      <h2>Looking <em>lovely.</em></h2>
+      <p id="confirmation-message"></p>
+      <div class="confirmation-reference">DEMO REFERENCE <strong id="confirmation-reference"></strong></div>
+      <p class="confirmation-note">This is a demo confirmation only. No hotel has been contacted and no reservation or payment was made.</p>
+      <button class="button button-dark" type="button" data-close-dialog="booking-dialog">Back to StayEase</button>
+    </div>
+  </dialog>
+</body>
+</html>
